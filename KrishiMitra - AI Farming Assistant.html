@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)file:///C:/Users/surya/Downloads/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiMitra - AI Farming Assistant</title>
+    <link rel="stylesheet" href="style_complete.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="welcome-container">
+            <div class="logo-section">
+                <div class="app-logo">🌾</div>
+                <h1 class="app-title">KrishiMitra</h1>
+                <p class="app-subtitle">AI-Powered Farming Assistant</p>
+            </div>
+            
+            <div class="language-selection">
+                <h3>Select Language / भाषा चुनें</h3>
+                <div class="language-buttons">
+                    <button class="btn btn--primary language-btn" data-lang="en">English</button>
+                    <button class="btn btn--primary language-btn" data-lang="hi">हिंदी</button>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Disease Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Govt Schemes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Crop Guides</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="screen">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <span class="logo-icon">🌾</span>
+                    <span class="app-name">KrishiMitra</span>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn--sm language-toggle">
+                        <span id="currentLang">EN</span>
+                    </button>
+                    <button class="btn btn--sm profile-btn">
+                        <span>👤</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-message">
+                <h2 id="welcomeMsg">Welcome, Farmer!</h2>
+                <p id="welcomeSubMsg">How can we help you today?</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card" data-feature="disease">
+                    <div class="feature-icon">🔍</div>
+                    <h3 id="diseaseTitle">Disease Detection</h3>
+                    <p id="diseaseDesc">AI-powered crop disease identification</p>
+                    <div class="feature-stats">
+                        <span class="accuracy">95% Accurate</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-feature="crops">
+                    <div class="feature-icon">🌱</div>
+                    <h3 id="cropTitle">Crop Guidance</h3>
+                    <p id="cropDesc">Complete cultivation guides</p>
+                    <div class="feature-stats">
+                        <span class="crop-count">20+ Crops</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-feature="schemes">
+                    <div class="feature-icon">🏛️</div>
+                    <h3 id="schemeTitle">Government Schemes</h3>
+                    <p id="schemeDesc">Financial assistance programs</p>
+                    <div class="feature-stats">
+                        <span class="scheme-count">50+ Schemes</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-feature="voice">
+                    <div class="feature-icon">🎙️</div>
+                    <h3 id="voiceTitle">Voice Assistant</h3>
+                    <p id="voiceDesc">Voice-guided farming help</p>
+                    <div class="feature-stats">
+                        <span class="voice-lang">Hindi/English</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Disease Detection Screen -->
+    <div id="diseaseScreen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn">← Back</button>
+            <h2>Disease Detection</h2>
+        </div>
+        
+        <div class="detection-container">
+            <div class="upload-section">
+                <div class="camera-simulation">
+                    <div class="camera-icon">📷</div>
+                    <p>Upload or capture plant image</p>
+                    <input type="file" id="imageUpload" accept="image/*" class="hidden">
+                    <div class="upload-buttons">
+                        <button class="btn btn--primary" onclick="document.getElementById('imageUpload').click()"></button>
+
+                            📁 Upload Image
+                        </button>
+                        <button class="btn btn--secondary camera-btn">
+                            📷 Camera
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="imagePreview" class="image-preview hidden">
+                    <img id="previewImg" src="file:///C:/Users/surya/Downloads/index.html" alt="Preview">
+                    <button class="btn btn--primary analyze-btn">
+                        🔍 Analyze Disease
+                    </button>
+                </div>
+            </div>
+
+            <div id="analysisResults" class="results-section hidden">
+                <div class="analysis-header">
+                    <h3>Analysis Results</h3>
+                    <div class="confidence-score">
+                        <span>Confidence: </span>
+                        <span id="confidenceScore">--</span>%
+                    </div>
+                </div>
+                
+                <div class="disease-info">
+                    <h4 id="diseaseName">--</h4>
+                    <div class="crop-affected">
+                        <strong>Affected Crop: </strong>
+                        <span id="affectedCrop">--</span>
+                    </div>
+                    
+                    <div class="symptoms-section">
+                        <h5>Symptoms:</h5>
+                        <p id="diseaseSymptoms">--</p>
+                    </div>
+                    
+                    <div class="treatment-section">
+                        <h5>Treatment:</h5>
+                        <p id="diseaseTreatment">--</p>
+                    </div>
+                    
+                    <div class="prevention-section">
+                        <h5>Prevention:</h5>
+                        <p id="diseasePrevention">--</p>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn--primary save-btn">💾 Save to History</button>
+                    <button class="btn btn--secondary new-detection-btn">🔄 New Detection</button>
+                </div>
+            </div>
+
+            <div class="detection-history">
+                <h3>Recent Detections</h3>
+                <div id="historyList" class="history-list">
+                    <!-- History items will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crop Guidance Screen -->
+    <div id="cropScreen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn">← Back</button>
+            <h2>Crop Guidance</h2>
+        </div>
+        
+        <div class="crop-container">
+            <div class="crop-selection">
+                <h3>Select Crop</h3>
+                <div class="crop-grid" id="cropGrid">
+                    <!-- Crop cards will be populated here -->
+                </div>
+            </div>
+            
+            <div id="cropDetails" class="crop-details hidden">
+                <div class="crop-header">
+                    <h3 id="selectedCropName">--</h3>
+                    <div class="crop-info">
+                        <span id="cropType">--</span> | 
+                        <span id="cropDuration">--</span>
+                    </div>
+                </div>
+                
+                <div class="phase-navigation">
+                    <button class="phase-btn active" data-phase="sowing">Sowing</button>
+                    <button class="phase-btn" data-phase="irrigation">Irrigation</button>
+                    <button class="phase-btn" data-phase="fertilization">Fertilization</button>
+                    <button class="phase-btn" data-phase="harvesting">Harvesting</button>
+                </div>
+                
+                <div class="phase-content">
+                    <div id="phaseDetails" class="phase-details">
+                        <p id="phaseDescription">Select a phase to view details</p>
+                    </div>
+                </div>
+                
+                <div class="crop-actions">
+                    <button class="btn btn--primary reminder-btn">⏰ Set Reminder</button>
+                    <button class="btn btn--secondary download-btn">📥 Download Guide</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Government Schemes Screen -->
+    <div id="schemesScreen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn">← Back</button>
+            <h2>Government Schemes</h2>
+        </div>
+        
+        <div class="schemes-container">
+            <div class="schemes-filters">
+                <div class="filter-row">
+                    <select class="form-control" id="landSizeFilter">
+                        <option value="">Land Size</option>
+                        <option value="small">Small (&lt; 2 hectares)</option>
+                        <option value="medium">Medium (2-10 hectares)</option>
+                        <option value="large">Large (&gt; 10 hectares)</option>
+                    </select>
+                    
+                    <select class="form-control" id="cropTypeFilter">
+                        <option value="">Crop Type</option>
+                        <option value="cereal">Cereal</option>
+                        <option value="cash">Cash Crop</option>
+                        <option value="horticulture">Horticulture</option>
+                    </select>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" class="form-control" id="schemeSearch" placeholder="Search schemes...">
+                    <button class="btn btn--primary search-btn">🔍</button>
+                </div>
+            </div>
+            
+            <div class="schemes-list" id="schemesList">
+                <!-- Scheme cards will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Assistant Screen -->
+    <div id="voiceScreen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn">← Back</button>
+            <h2>Voice Assistant</h2>
+        </div>
+        
+        <div class="voice-container">
+            <div class="voice-interface">
+                <div class="voice-animation" id="voiceAnimation">
+                    <div class="voice-circle"></div>
+                    <div class="voice-circle"></div>
+                    <div class="voice-circle"></div>
+                </div>
+                
+                <div class="voice-status">
+                    <p id="voiceStatus">Tap microphone to start</p>
+                </div>
+                
+                <div class="voice-controls">
+                    <button class="btn btn--primary voice-btn" id="voiceBtn">
+                        🎙️ Start Listening
+                    </button>
+                    
+                    <select class="form-control voice-lang-select" id="voiceLangSelect">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+                
+                <div class="conversation" id="conversation">
+                    <div class="conversation-item sample">
+                        <div class="user-query">
+                            <strong>You:</strong> What fertilizer should I use for rice?
+                        </div>
+                        <div class="ai-response">
+                            <strong>KrishiMitra:</strong> For rice, use NPK fertilizer in ratio 120:60:40 kg per hectare. Apply in 3 splits - at transplanting, tillering, and panicle initiation.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-queries">
+                    <h4>Quick Questions</h4>
+                    <div class="query-buttons">
+                        <button class="btn btn--outline quick-query" data-query="What fertilizer should I use for rice?">
+                            Rice Fertilizer
+                        </button>
+                        <button class="btn btn--outline quick-query" data-query="When to harvest wheat?">
+                            Wheat Harvest
+                        </button>
+                        <button class="btn btn--outline quick-query" data-query="How to control pests in cotton?">
+                            Pest Control
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Farmer Profile</h3>
+                <button class="close-btn">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" id="farmerName" placeholder="Enter your name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Land Size (hectares)</label>
+                        <input type="number" class="form-control" id="landSize" placeholder="0.5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-control" id="location" placeholder="Village, District, State">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Primary Crops</label>
+                        <select class="form-control" id="primaryCrops" multiple="">
+                            <option value="rice">Rice</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="sugarcane">Sugarcane</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--primary">Save Profile</button>
+                        <button type="button" class="btn btn--secondary close-profile">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Processing Modal -->
+    <div id="processingModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="processing-content">
+                <div class="processing-animation">
+                    <div class="spinner"></div>
+                </div>
+                <h3 id="processingTitle">Analyzing Image...</h3>
+                <p id="processingDesc">AI is examining your crop image</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app_krishimitra.js"></script>
+
+</body></html>
